@@ -63,6 +63,7 @@ const socialPostSchema = new mongoose.Schema(
     image: { type: String, default: '/images/hero-bg.jpg' },
     caption: { type: String, default: '' },
     platform: { type: String, default: 'Instagram' },
+    link: { type: String, default: 'https://instagram.com' },
   },
   { _id: false }
 );
