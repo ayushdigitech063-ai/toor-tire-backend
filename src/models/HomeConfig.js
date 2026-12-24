@@ -52,6 +52,7 @@ const locationItemSchema = new mongoose.Schema(
     city: { type: String, required: true },
     province: { type: String, default: '' },
     phone: { type: String, default: '(416) 555-0142' },
+    exactAddress: { type: String, default: '' },
     href: { type: String, default: '/cities' },
     note: { type: String, default: '' },
   },
@@ -71,6 +72,8 @@ const socialPostSchema = new mongoose.Schema(
 const homeConfigSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'default', unique: true },
+    offerText: { type: String, default: 'Canada-Wide Shipping Available' },
+    offerEnabled: { type: Boolean, default: true },
     heroSlides: [heroSlideSchema],
     marqueeItems: [{ type: String }],
     bentoStatement: { type: String, default: 'Drive with confidence, no matter the condition.' },
