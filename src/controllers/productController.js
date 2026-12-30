@@ -9,6 +9,11 @@ async function getProducts(req, res, next) {
       sort = 'featured',
       season,
       brand,
+      category,
+      subcategory,
+      vehicleType,
+      application,
+      position,
       search,
       featured,
       width,
@@ -22,6 +27,11 @@ async function getProducts(req, res, next) {
     const filter = {};
 
     if (season) filter.season = season;
+    if (category) filter.category = category;
+    if (subcategory) filter.subcategory = subcategory;
+    if (vehicleType) filter.vehicleType = vehicleType;
+    if (application) filter.applications = application;
+    if (position) filter.positions = position;
     if (featured === 'true') filter.isFeatured = true;
 
     if (brand) {
@@ -70,6 +80,7 @@ async function getProducts(req, res, next) {
       Product.find(filter)
         .populate('brand', 'name slug')
         .populate('category', 'name slug')
+        .populate('subcategory', 'name slug')
         .sort(sortObj)
         .skip(skip)
         .limit(limitNum),
@@ -95,7 +106,8 @@ async function getProductBySlug(req, res, next) {
   try {
     const product = await Product.findOne({ slug: req.params.slug })
       .populate('brand', 'name slug')
-      .populate('category', 'name slug');
+      .populate('category', 'name slug')
+      .populate('subcategory', 'name slug');
 
     if (!product) {
       return res.status(404).json({ success: false, message: 'Product not found' });

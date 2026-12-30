@@ -6,6 +6,7 @@ const categorySchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     description: { type: String, default: '' },
     image: { type: String, default: '' },
+    parentCategory: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', default: null },
     showInFrontend: { type: Boolean, default: true },
   },
   { timestamps: true }

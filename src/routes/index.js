@@ -31,8 +31,11 @@ router.delete('/products/:id', requireAuth, requireAdmin, productController.dele
 // Categories & Brands
 router.get('/categories', catalogController.getCategories);
 router.post('/categories', requireAuth, requireAdmin, catalogController.createCategory);
+router.delete('/categories/:id', requireAuth, requireAdmin, catalogController.deleteCategory);
 router.get('/brands', catalogController.getBrands);
 router.post('/brands', requireAuth, requireAdmin, catalogController.createBrand);
+router.put('/brands/:id', requireAuth, requireAdmin, catalogController.updateBrand);
+router.delete('/brands/:id', requireAuth, requireAdmin, catalogController.deleteBrand);
 
 // Services & Reviews
 router.get('/services', catalogController.getServices);

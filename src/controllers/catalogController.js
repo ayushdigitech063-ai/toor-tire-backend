@@ -22,6 +22,18 @@ async function createCategory(req, res, next) {
   }
 }
 
+async function deleteCategory(req, res, next) {
+  try {
+    const category = await Category.findByIdAndDelete(req.params.id);
+    if (!category) {
+      return res.status(404).json({ success: false, message: 'Category not found' });
+    }
+    res.json({ success: true, message: 'Category deleted' });
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function getBrands(req, res, next) {
   try {
     const brands = await Brand.find().sort({ name: 1 });
@@ -35,6 +47,33 @@ async function createBrand(req, res, next) {
   try {
     const brand = await Brand.create(req.body);
     res.status(201).json({ success: true, data: brand });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function updateBrand(req, res, next) {
+  try {
+    const brand = await Brand.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!brand) {
+      return res.status(404).json({ success: false, message: 'Brand not found' });
+    }
+    res.json({ success: true, data: brand });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function deleteBrand(req, res, next) {
+  try {
+    const brand = await Brand.findByIdAndDelete(req.params.id);
+    if (!brand) {
+      return res.status(404).json({ success: false, message: 'Brand not found' });
+    }
+    res.json({ success: true, message: 'Brand deleted' });
   } catch (error) {
     next(error);
   }
@@ -87,8 +126,11 @@ async function subscribeNewsletter(req, res, next) {
 module.exports = {
   getCategories,
   createCategory,
+  deleteCategory,
   getBrands,
   createBrand,
+  updateBrand,
+  deleteBrand,
   getServices,
   getReviews,
   subscribeNewsletter,

@@ -7,11 +7,22 @@ const productSchema = new mongoose.Schema(
     sku: { type: String, required: true, unique: true, trim: true },
     brand: { type: mongoose.Schema.Types.ObjectId, ref: 'Brand', required: true },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
+    subcategory: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', default: null },
+    vehicleType: {
+      type: String,
+      enum: ['passenger-suv', 'truck-bus'],
+      default: 'passenger-suv',
+      index: true,
+    },
+    applications: [{ type: String }],
+    positions: [{ type: String }],
+    badges: [{ type: String }],
     season: {
       type: String,
-      enum: ['winter', 'all-weather', 'all-season', 'truck-suv'],
       required: true,
       index: true,
+      trim: true,
+      lowercase: true,
     },
     size: {
       width: { type: Number, required: true, index: true },
