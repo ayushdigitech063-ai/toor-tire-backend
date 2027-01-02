@@ -250,7 +250,8 @@ exports.uploadToCloudinary = async (req, res, next) => {
     formData.append('folder', folder);
     formData.append('signature', signature);
 
-    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    const resourceType = String(image).startsWith('data:video/') ? 'video' : 'image';
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`, {
       method: 'POST',
       body: formData,
     });

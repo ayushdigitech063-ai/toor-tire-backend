@@ -74,6 +74,8 @@ const homeConfigSchema = new mongoose.Schema(
     key: { type: String, default: 'default', unique: true },
     offerText: { type: String, default: 'Canada-Wide Shipping Available' },
     offerEnabled: { type: Boolean, default: true },
+    shippingText: { type: String, default: 'Canada-Wide Shipping Available' },
+    supportText: { type: String, default: 'Customer Support: Mon–Sat' },
     heroSlides: [heroSlideSchema],
     marqueeItems: [{ type: String }],
     bentoStatement: { type: String, default: 'Drive with confidence, no matter the condition.' },

@@ -36,7 +36,18 @@ const productSchema = new mongoose.Schema(
     availableCities: [{ type: String }],
     images: [{ type: String }],
     description: { type: String, default: '' },
+    intendedUse: { type: String, default: '' },
     features: [{ type: String }],
+    sizeVariants: [
+      {
+        size: { type: String, required: true },
+        plyRating: { type: String, default: '' },
+        treadDepth: { type: String, default: '' },
+        loadIndex: { type: String, default: '' },
+        maxLoad: { type: String, default: '' },
+        isPopular: { type: Boolean, default: false },
+      },
+    ],
     specifications: {
       loadIndex: String,
       speedRating: String,
